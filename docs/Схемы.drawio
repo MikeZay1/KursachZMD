@@ -1,0 +1,462 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="d1" name="UML. Компоненты">
+    <mxGraphModel page="1" pageWidth="1200" pageHeight="570">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="browser" vertex="1" parent="1" value="«component» Браузер&#10;HTML, CSS, JavaScript" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="385" y="10" width="430" height="72" />
+        </mxCell>
+        <mxCell id="gateway" vertex="1" parent="1" value="«component» API Gateway&#10;Express, GraphQL SDL" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#CDEEDC;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="385" y="132" width="430" height="75" />
+        </mxCell>
+        <mxCell id="inventory" vertex="1" parent="1" value="«component» Inventory&#10;Остатки и движения" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="30" y="290" width="410" height="83" />
+        </mxCell>
+        <mxCell id="logistics" vertex="1" parent="1" value="«component» Logistics&#10;Черновики, отправка и доставка" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="760" y="290" width="410" height="83" />
+        </mxCell>
+        <mxCell id="idb" vertex="1" parent="1" value="«database» inventory&#10;Коллекция stock" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="30" y="475" width="410" height="72" />
+        </mxCell>
+        <mxCell id="ldb" vertex="1" parent="1" value="«database» logistics&#10;Коллекция shipments" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="760" y="475" width="410" height="72" />
+        </mxCell>
+        <mxCell id="line1" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="browser" target="gateway">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="txt2" vertex="1" parent="1" value="POST /graphql" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;">
+          <mxGeometry as="geometry" x="617" y="88" width="225" height="35" />
+        </mxCell>
+        <mxCell id="line3" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="gateway" target="inventory">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="500" y="253" />
+              <mxPoint x="235" y="253" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="line4" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="gateway" target="logistics">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="700" y="253" />
+              <mxPoint x="965" y="253" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt5" vertex="1" parent="1" value="HTTP /items, /receipts" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;">
+          <mxGeometry as="geometry" x="180" y="212" width="310" height="36" />
+        </mxCell>
+        <mxCell id="txt6" vertex="1" parent="1" value="HTTP /shipments" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;">
+          <mxGeometry as="geometry" x="767" y="212" width="275" height="36" />
+        </mxCell>
+        <mxCell id="line7" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="logistics" target="inventory">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="txt8" vertex="1" parent="1" value="GET /items/…  ·  POST /issues" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=19;">
+          <mxGeometry as="geometry" x="444" y="293" width="308" height="34" />
+        </mxCell>
+        <mxCell id="line9" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="inventory" target="idb">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="line10" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="logistics" target="ldb">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="txt11" vertex="1" parent="1" value="MongoDB wire protocol" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;">
+          <mxGeometry as="geometry" x="250" y="400" width="266" height="44" />
+        </mxCell>
+        <mxCell id="txt12" vertex="1" parent="1" value="MongoDB wire protocol" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;">
+          <mxGeometry as="geometry" x="682" y="400" width="266" height="44" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="d2" name="UML. Отправка">
+    <mxGraphModel page="1" pageWidth="1200" pageHeight="660">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="life0" vertex="1" parent="1" value="Браузер" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="11" y="13" width="198" height="66" />
+        </mxCell>
+        <mxCell id="line1" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=none;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="110" y="79" as="sourcePoint" />
+            <mxPoint x="110" y="623" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="life1" vertex="1" parent="1" value="Gateway" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="246" y="13" width="198" height="66" />
+        </mxCell>
+        <mxCell id="line2" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=none;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="345" y="79" as="sourcePoint" />
+            <mxPoint x="345" y="623" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="life2" vertex="1" parent="1" value="Logistics" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#CDEEDC;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="491" y="13" width="198" height="66" />
+        </mxCell>
+        <mxCell id="line3" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=none;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="590" y="79" as="sourcePoint" />
+            <mxPoint x="590" y="623" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="life3" vertex="1" parent="1" value="Inventory" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="736" y="13" width="198" height="66" />
+        </mxCell>
+        <mxCell id="line4" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=none;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="835" y="79" as="sourcePoint" />
+            <mxPoint x="835" y="623" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="life4" vertex="1" parent="1" value="MongoDB&#10;склада" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="986" y="13" width="198" height="66" />
+        </mxCell>
+        <mxCell id="line5" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=none;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1085" y="79" as="sourcePoint" />
+            <mxPoint x="1085" y="623" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="line6" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="110" y="128" as="sourcePoint" />
+            <mxPoint x="345" y="128" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt7" vertex="1" parent="1" value="1. dispatchShipment(id)" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="111" y="93" width="233" height="33" />
+        </mxCell>
+        <mxCell id="line8" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="345" y="195" as="sourcePoint" />
+            <mxPoint x="590" y="195" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt9" vertex="1" parent="1" value="2. POST …/dispatch" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="346" y="160" width="243" height="33" />
+        </mxCell>
+        <mxCell id="line10" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="590" y="301" as="sourcePoint" />
+            <mxPoint x="835" y="301" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt11" vertex="1" parent="1" value="4. POST /issues + id" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="591" y="266" width="243" height="33" />
+        </mxCell>
+        <mxCell id="line12" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="835" y="367" as="sourcePoint" />
+            <mxPoint x="1085" y="367" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt13" vertex="1" parent="1" value="5. $inc и $push" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="836" y="332" width="248" height="33" />
+        </mxCell>
+        <mxCell id="line14" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1085" y="430" as="sourcePoint" />
+            <mxPoint x="835" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt15" vertex="1" parent="1" value="6. Результат записи" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="836" y="395" width="248" height="33" />
+        </mxCell>
+        <mxCell id="line16" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="835" y="487" as="sourcePoint" />
+            <mxPoint x="590" y="487" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt17" vertex="1" parent="1" value="7. Остаток / ошибка" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="591" y="452" width="243" height="33" />
+        </mxCell>
+        <mxCell id="line18" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="590" y="584" as="sourcePoint" />
+            <mxPoint x="345" y="584" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt19" vertex="1" parent="1" value="9. Статус / код ошибки" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="346" y="549" width="243" height="33" />
+        </mxCell>
+        <mxCell id="line20" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="345" y="624" as="sourcePoint" />
+            <mxPoint x="110" y="624" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt21" vertex="1" parent="1" value="10. JSON" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="111" y="589" width="233" height="33" />
+        </mxCell>
+        <mxCell id="txt22" vertex="1" parent="1" value="3. DRAFT → DISPATCHING" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=19;">
+          <mxGeometry as="geometry" x="465" y="215" width="250" height="42" />
+        </mxCell>
+        <mxCell id="txt23" vertex="1" parent="1" value="8. При успехе → DISPATCHED" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="445" y="504" width="290" height="40" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="d3" name="DFD. Потоки данных">
+    <mxGraphModel page="1" pageWidth="1200" pageHeight="540">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="operator" vertex="1" parent="1" value="Кладовщик&#10;Приёмка, остатки" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="18" y="198" width="235" height="92" />
+        </mxCell>
+        <mxCell id="logistician" vertex="1" parent="1" value="Логист&#10;Отправка, доставка" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="947" y="198" width="235" height="92" />
+        </mxCell>
+        <mxCell id="p1" vertex="1" parent="1" value="1. Складской учёт&#10;Ведение остатков" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="406" y="48" width="388" height="86" />
+        </mxCell>
+        <mxCell id="p2" vertex="1" parent="1" value="2. Учёт доставки&#10;Ведение отгрузок" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="406" y="360" width="388" height="86" />
+        </mxCell>
+        <mxCell id="d1" vertex="1" parent="1" value="D1 Позиции&#10;И движения" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="18" y="47" width="235" height="87" />
+        </mxCell>
+        <mxCell id="d2" vertex="1" parent="1" value="D2 Отгрузки&#10;И статусы" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="947" y="360" width="235" height="87" />
+        </mxCell>
+        <mxCell id="line1" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="253" y="211" as="sourcePoint" />
+            <mxPoint x="406" y="100" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="324" y="211" />
+              <mxPoint x="324" y="100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt2" vertex="1" parent="1" value="Артикул, приход" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=20;">
+          <mxGeometry as="geometry" x="129" y="147" width="229" height="33" />
+        </mxCell>
+        <mxCell id="line3" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="406" y="124" as="sourcePoint" />
+            <mxPoint x="253" y="271" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="357" y="124" />
+              <mxPoint x="357" y="271" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt4" vertex="1" parent="1" value="Остаток" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;">
+          <mxGeometry as="geometry" x="255" y="276" width="150" height="33" />
+        </mxCell>
+        <mxCell id="line5" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="406" y="75" as="sourcePoint" />
+            <mxPoint x="253" y="75" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="line6" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="253" y="113" as="sourcePoint" />
+            <mxPoint x="406" y="113" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt7" vertex="1" parent="1" value="Движения" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=20;">
+          <mxGeometry as="geometry" x="255" y="40" width="151" height="31" />
+        </mxCell>
+        <mxCell id="line8" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1014" y="290" as="sourcePoint" />
+            <mxPoint x="782" y="360" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1014" y="320" />
+              <mxPoint x="782" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt9" vertex="1" parent="1" value="Параметры отгрузки" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="823" y="324" width="213" height="29" />
+        </mxCell>
+        <mxCell id="line10" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="767" y="360" as="sourcePoint" />
+            <mxPoint x="947" y="248" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="767" y="307" />
+              <mxPoint x="939" y="307" />
+              <mxPoint x="939" y="248" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt11" vertex="1" parent="1" value="Статус" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="797" y="260" width="134" height="30" />
+        </mxCell>
+        <mxCell id="line12" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="794" y="385" as="sourcePoint" />
+            <mxPoint x="947" y="385" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="line13" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="947" y="426" as="sourcePoint" />
+            <mxPoint x="794" y="426" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="line14" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="515" y="360" as="sourcePoint" />
+            <mxPoint x="515" y="134" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt15" vertex="1" parent="1" value="Запрос списания" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="352" y="228" width="162" height="35" />
+        </mxCell>
+        <mxCell id="line16" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="665" y="134" as="sourcePoint" />
+            <mxPoint x="665" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt17" vertex="1" parent="1" value="Итог движения" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="673" y="228" width="169" height="35" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="d4" name="ER. Данные">
+    <mxGraphModel page="1" pageWidth="1200" pageHeight="480">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="stock" vertex="1" parent="1" value="Позиция запаса&#10;PK  warehouse + sku&#10;name, onHand, reorderPoint" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#CDEEDC;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="24" y="52" width="408" height="100" />
+        </mxCell>
+        <mxCell id="shipping" vertex="1" parent="1" value="Отгрузка&#10;PK  id (UUID)&#10;warehouse + sku, quantity, status" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="768" y="52" width="408" height="100" />
+        </mxCell>
+        <mxCell id="movement" vertex="1" parent="1" value="Движение&#10;id, kind, delta, at&#10;Вложено в позицию запаса" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="24" y="315" width="408" height="100" />
+        </mxCell>
+        <mxCell id="details" vertex="1" parent="1" value="Реквизиты отгрузки&#10;recipient, destination, createdAt&#10;dispatchedAt, deliveredAt" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="768" y="315" width="408" height="100" />
+        </mxCell>
+        <mxCell id="line1" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=1;" source="stock" target="shipping">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="txt2" vertex="1" parent="1" value="1                                         0..*" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;">
+          <mxGeometry as="geometry" x="438" y="63" width="324" height="33" />
+        </mxCell>
+        <mxCell id="txt3" vertex="1" parent="1" value="Связь по бизнес-ключу" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;">
+          <mxGeometry as="geometry" x="437" y="112" width="328" height="40" />
+        </mxCell>
+        <mxCell id="line4" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="stock" target="movement">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="txt5" vertex="1" parent="1" value="1" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;">
+          <mxGeometry as="geometry" x="239" y="158" width="30" height="34" />
+        </mxCell>
+        <mxCell id="txt6" vertex="1" parent="1" value="0..*" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=21;">
+          <mxGeometry as="geometry" x="242" y="274" width="45" height="36" />
+        </mxCell>
+        <mxCell id="line7" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=none;dashed=0;" source="shipping" target="details">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="txt8" vertex="1" parent="1" value="Поля того же документа" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;">
+          <mxGeometry as="geometry" x="978" y="205" width="216" height="48" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="d5" name="UML. Развёртывание">
+    <mxGraphModel page="1" pageWidth="1200" pageHeight="615">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="host" vertex="1" parent="1" value="«device» Windows&#10;Браузер и Docker Desktop" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="30" y="17" width="490" height="70" />
+        </mxCell>
+        <mxCell id="ci" vertex="1" parent="1" value="«node» Jenkins-агент&#10;Git, Compose и тесты" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="684" y="17" width="486" height="70" />
+        </mxCell>
+        <mxCell id="gate" vertex="1" parent="1" value="«container» gateway&#10;127.0.0.1:8080 → 3000" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#CDEEDC;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="385" y="155" width="430" height="79" />
+        </mxCell>
+        <mxCell id="inv" vertex="1" parent="1" value="«container» inventory&#10;HTTP 3000" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="30" y="301" width="410" height="73" />
+        </mxCell>
+        <mxCell id="log" vertex="1" parent="1" value="«container» logistics&#10;HTTP 3000" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="760" y="301" width="410" height="73" />
+        </mxCell>
+        <mxCell id="i" vertex="1" parent="1" value="«container» inventory-db&#10;MongoDB 27017" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="30" y="428" width="410" height="68" />
+        </mxCell>
+        <mxCell id="l" vertex="1" parent="1" value="«container» logistics-db&#10;MongoDB 27017" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="760" y="428" width="410" height="68" />
+        </mxCell>
+        <mxCell id="iv" vertex="1" parent="1" value="«volume» inventory-data" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="30" y="546" width="410" height="56" />
+        </mxCell>
+        <mxCell id="lv" vertex="1" parent="1" value="«volume» logistics-data" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F3F7F2;strokeColor=#537064;fontSize=24;">
+          <mxGeometry as="geometry" x="760" y="546" width="410" height="56" />
+        </mxCell>
+        <mxCell id="line1" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="host" target="gate">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="315" y="123" />
+              <mxPoint x="502" y="123" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="line2" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=1;" source="ci" target="gate">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="920" y="123" />
+              <mxPoint x="704" y="123" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt3" vertex="1" parent="1" value="Аналогичный CI-стенд" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=20;">
+          <mxGeometry as="geometry" x="887" y="121" width="286" height="40" />
+        </mxCell>
+        <mxCell id="line4" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="gate" target="inv">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="485" y="270" />
+              <mxPoint x="234" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="line5" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="gate" target="log">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="715" y="270" />
+              <mxPoint x="963" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt6" vertex="1" parent="1" value="Внутренняя сеть Compose" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=20;">
+          <mxGeometry as="geometry" x="459" y="274" width="278" height="45" />
+        </mxCell>
+        <mxCell id="line7" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="log" target="inv">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="line8" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="inv" target="i">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="line9" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="log" target="l">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="line10" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="i" target="iv">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="line11" parent="1" edge="1" style="strokeColor=#537064;strokeWidth=2;endArrow=block;dashed=0;" source="l" target="lv">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

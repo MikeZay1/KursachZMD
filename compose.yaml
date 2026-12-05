@@ -1,0 +1,60 @@
+name: sklad-potok
+x-app: &app
+  image: sklad-potok:local
+  build: .
+  restart: unless-stopped
+  init: true
+x-health: &health
+  test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+  interval: 5s
+  timeout: 4s
+  retries: 12
+services:
+  gateway:
+    <<: *app
+    environment:
+      INVENTORY_URL: http://inventory:3000
+      LOGISTICS_URL: http://logistics:3000
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:3000"
+    depends_on:
+      inventory: {condition: service_healthy}
+      logistics: {condition: service_healthy}
+    healthcheck: *health
+  inventory:
+    <<: *app
+    command: ["node", "src/inventory.js"]
+    environment:
+      MONGO_URL: mongodb://inventory-db:27017/inventory
+      DEMO_SEED: "1"
+    depends_on:
+      inventory-db: {condition: service_healthy}
+    healthcheck: *health
+  logistics:
+    <<: *app
+    command: ["node", "src/logistics.js"]
+    environment:
+      MONGO_URL: mongodb://logistics-db:27017/logistics
+      INVENTORY_URL: http://inventory:3000
+      DEMO_SEED: "1"
+    depends_on:
+      inventory: {condition: service_healthy}
+      logistics-db: {condition: service_healthy}
+    healthcheck: *health
+  inventory-db:
+    image: mongo:7.0
+    restart: unless-stopped
+    volumes: [inventory-data:/data/db]
+    healthcheck: &mongo-health
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping: 1}).ok === 1 ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  logistics-db:
+    image: mongo:7.0
+    restart: unless-stopped
+    volumes: [logistics-data:/data/db]
+    healthcheck: *mongo-health
+volumes:
+  inventory-data:
+  logistics-data:

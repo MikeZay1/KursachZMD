@@ -1,0 +1,9 @@
+{
+  "name": "sklad-potok",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {"test": "node --test test/*.test.js"},
+  "dependencies": {"express": "5.1.0", "graphql": "16.11.0", "mongodb": "6.17.0"}
+}

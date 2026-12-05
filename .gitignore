@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.log
+~$*
+
+# Coursework documents (local only)
+*.[dD][oO][cC][xX]
+*.[pP][dD][fF]
+*.[pP][pP][tT][xX]

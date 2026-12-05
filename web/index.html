@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122725">
+  <title>СкладПоток — склад и логистика</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#stock"><span class="brand-icon" aria-hidden="true">▦</span> СкладПоток</a>
+    <nav aria-label="Разделы">
+      <a href="#stock" data-page="stock"><span aria-hidden="true">▤</span> Остатки</a>
+      <a href="#shipments" data-page="shipments"><span aria-hidden="true">⇥</span> Отгрузки</a>
+      <a href="#movements" data-page="movements"><span aria-hidden="true">↕</span> Движения</a>
+    </nav>
+    <div class="connection"><i></i><span id="connection">Проверка соединения</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>Складской учёт</span><button class="secondary" id="refresh" type="button">↻ Обновить</button></header>
+    <div class="workspace">
+      <div id="notice" role="status" hidden></div>
+      <section id="stock" data-panel>
+        <div class="page-head"><div><h1>Остатки</h1><p>Наличие товара и позиции, которые пора пополнить.</p></div>
+          <div class="actions"><button type="button" class="secondary" data-dialog="item">Добавить товар</button><button type="button" data-dialog="receipt">+ Приёмка</button></div>
+        </div>
+        <div class="metrics">
+          <div><span>Позиций на складах</span><strong id="item-total">—</strong></div>
+          <div><span>Единиц в наличии</span><strong id="unit-total">—</strong></div>
+          <div class="attention"><span>Требуют пополнения</span><strong id="low-total">—</strong></div>
+        </div>
+        <div class="card">
+          <div class="toolbar"><h2>Товары</h2><div class="filters">
+            <label><span class="sr">Поиск товара</span><input id="search" type="search" placeholder="Артикул или название"></label>
+            <label><span class="sr">Склад</span><select id="warehouse-filter"><option value="">Все склады</option></select></label>
+            <label class="toggle"><input id="low-filter" type="checkbox"> На пополнение</label>
+          </div></div>
+          <div class="table-wrap"><table><thead><tr><th>Товар</th><th>Склад</th><th>В наличии</th><th>Мин. остаток</th><th>Статус</th></tr></thead><tbody id="stock-rows"></tbody></table></div>
+        </div>
+      </section>
+      <section id="shipments" data-panel hidden>
+        <div class="page-head"><div><h1>Отгрузки</h1><p>От подготовки заказа до подтверждения доставки.</p></div>
+          <button type="button" data-dialog="shipment">+ Новая отгрузка</button></div>
+        <div class="card"><div class="toolbar"><h2>Журнал отгрузок</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>Получатель</th><th>Товар</th><th>Количество</th><th>Создана</th><th>Статус</th><th>Действие</th></tr></thead><tbody id="shipment-rows"></tbody></table></div>
+        </div>
+      </section>
+      <section id="movements" data-panel hidden>
+        <div class="page-head"><div><h1>Движения</h1><p>Последние 100 приёмок и списаний.</p></div></div>
+        <div class="card"><div class="toolbar"><h2>Журнал движений</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>Дата и время</th><th>Операция</th><th>Артикул</th><th>Склад</th><th>Изменение</th></tr></thead><tbody id="movement-rows"></tbody></table></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="entry">
+    <form id="entry-form">
+      <div class="dialog-head"><h2 id="entry-title"></h2><button class="secondary" type="button" id="close" aria-label="Закрыть">×</button></div>
+      <div id="fields"></div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-footer"><button class="secondary" type="button" id="cancel">Отмена</button><button id="submit" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

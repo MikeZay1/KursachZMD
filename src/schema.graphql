@@ -1,0 +1,59 @@
+enum ShipmentStatus { DRAFT DISPATCHING DISPATCHED DELIVERED }
+enum MovementKind { RECEIPT ISSUE }
+
+type StockItem {
+  id: ID!
+  warehouse: String!
+  sku: String!
+  name: String!
+  onHand: Int!
+  reorderPoint: Int!
+  low: Boolean!
+}
+
+type Movement {
+  id: ID!
+  warehouse: String!
+  sku: String!
+  kind: MovementKind!
+  delta: Int!
+  at: String!
+}
+
+type Shipment {
+  id: ID!
+  warehouse: String!
+  sku: String!
+  quantity: Int!
+  recipient: String!
+  destination: String!
+  status: ShipmentStatus!
+  createdAt: String!
+  dispatchedAt: String
+  deliveredAt: String
+}
+
+input ItemInput { warehouse: String!, sku: String!, name: String!, reorderPoint: Int! }
+input ReceiptInput { operationId: ID!, warehouse: String!, sku: String!, quantity: Int! }
+input ShipmentInput {
+  operationId: ID!
+  warehouse: String!
+  sku: String!
+  quantity: Int!
+  recipient: String!
+  destination: String!
+}
+
+type Query {
+  items: [StockItem!]!
+  movements: [Movement!]!
+  shipments: [Shipment!]!
+}
+
+type Mutation {
+  createItem(input: ItemInput!): StockItem!
+  receiveStock(input: ReceiptInput!): StockItem!
+  createShipment(input: ShipmentInput!): Shipment!
+  dispatchShipment(id: ID!): Shipment!
+  deliverShipment(id: ID!): Shipment!
+}
