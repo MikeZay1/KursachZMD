@@ -4,6 +4,7 @@ const links = [...document.querySelectorAll('[data-page]')];
 const dialog = byId('entry');
 const form = byId('entry-form');
 const details = byId('details');
+const browserDemo = document.querySelector('meta[name="deployment-mode"]')?.content === 'browser-demo';
 const shipmentTabs = [...document.querySelectorAll('[data-shipment-filter]')];
 const pendingShipments = new Set();
 const pageNames = {stock: 'Остатки', shipments: 'Отгрузки', movements: 'Движения'};
@@ -20,7 +21,11 @@ let activeEntry;
 let shipmentFilter = '';
 let readVersion = 0;
 
-async function graphql(query, variables = {}) {
+async function request(action, query, variables = {}) {
+  if (browserDemo) {
+    const {demoRequest} = await import('./demo.js');
+    return demoRequest(action, variables);
+  }
   const response = await fetch('/graphql', {
     method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query, variables})
   }).catch(() => { throw new Error('Нет соединения с сервером'); });
@@ -230,7 +235,7 @@ async function changeShipment(shipment, control) {
   control.disabled = true;
   const action = shipment.status === 'DISPATCHED' ? 'deliverShipment' : 'dispatchShipment';
   try {
-    await graphql('mutation($id:ID!){' + action + '(id:$id){id status}}', {id: shipment.id});
+    await request(action, 'mutation($id:ID!){' + action + '(id:$id){id status}}', {id: shipment.id});
     showMessage(action === 'deliverShipment' ? 'Доставка подтверждена' : 'Товар списан, отгрузка в пути');
     await load();
   } catch (error) {
@@ -286,7 +291,7 @@ async function load() {
   const version = ++readVersion;
   byId('refresh').disabled = true;
   try {
-    const result = await graphql('query Dashboard {items{' + itemFields +
+    const result = await request('dashboard', 'query Dashboard {items{' + itemFields +
       '} shipments{' + shipmentFields + '} movements{id warehouse sku kind delta at}}');
     if (version !== readVersion) return;
     Object.assign(data, result);
@@ -299,12 +304,12 @@ async function load() {
     renderStock();
     renderShipments();
     renderMovements();
-    byId('connection').textContent = 'Сервисы доступны';
+    byId('connection').textContent = browserDemo ? 'Данные в браузере' : 'Сервисы доступны';
     byId('connection').parentElement.dataset.online = 'true';
   } catch (error) {
     if (version !== readVersion) return;
     showMessage(error.message, true);
-    byId('connection').textContent = 'Нет связи с сервисами';
+    byId('connection').textContent = browserDemo ? 'Данные демо недоступны' : 'Нет связи с сервисами';
     byId('connection').parentElement.dataset.online = 'false';
   } finally {
     if (version === readVersion) byId('refresh').disabled = false;
@@ -392,7 +397,7 @@ form.addEventListener('submit', async event => {
   submit.disabled = true;
   byId('form-error').hidden = true;
   try {
-    await graphql('mutation($input:' + type + '!){' + action + '(input:$input){id}}', {input: payload});
+    await request(action, 'mutation($input:' + type + '!){' + action + '(input:$input){id}}', {input: payload});
     dialog.close();
     showMessage(success);
     await load();
@@ -466,5 +471,6 @@ const today = new Date();
 byId('today').textContent = topDate.format(today);
 byId('today').dateTime = localDay(today);
 window.addEventListener('hashchange', navigate);
+byId('demo-notice').hidden = !browserDemo;
 navigate();
 load();

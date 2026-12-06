@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102522">
+  <!-- pages-demo -->
   <title>СкладПоток — склад и логистика</title>
-  <link rel="icon" href="/assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/styles.css">
-  <script type="module" src="/app.js"></script>
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
 </head>
 <body>
   <a class="skip" href="#workspace">К содержанию</a>
@@ -26,6 +27,7 @@
       <div class="top-actions"><time id="today"></time><button class="secondary refresh" id="refresh" type="button"><span aria-hidden="true">↻</span> Обновить</button></div>
     </header>
     <div class="workspace" id="workspace" tabindex="-1">
+      <p id="demo-notice" class="demo-notice" hidden><strong>Демо GitHub Pages.</strong> Изменения сохраняются только в этом браузере. Для проверки используйте вымышленные данные. <a href="https://github.com/MikeZay1/KursachZMD#запуск-в-docker-desktop">Версия с Docker</a></p>
       <div id="notice" role="status" hidden></div>
       <section id="stock" data-panel>
         <header class="hero">
