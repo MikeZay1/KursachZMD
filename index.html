@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102522">
+  <meta name="deployment-mode" content="browser-demo">
+  <title>СкладПоток — склад и логистика</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">К содержанию</a>
+  <aside class="sidebar">
+    <a class="brand" href="#stock"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>СкладПоток</a>
+    <nav aria-label="Разделы">
+      <a href="#stock" data-page="stock"><span aria-hidden="true">▦</span> Остатки</a>
+      <a href="#shipments" data-page="shipments"><span aria-hidden="true">⇥</span> Отгрузки <b id="shipment-nav-count" aria-hidden="true" hidden></b></a>
+      <a href="#movements" data-page="movements"><span aria-hidden="true">⇅</span> Движения</a>
+    </nav>
+    <div class="connection"><i aria-hidden="true"></i><span id="connection" role="status">Проверка соединения</span></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div class="breadcrumb"><span>Рабочее пространство</span><span aria-hidden="true">/</span><strong id="current-page">Остатки</strong></div>
+      <div class="top-actions"><time id="today"></time><button class="secondary refresh" id="refresh" type="button"><span aria-hidden="true">↻</span> Обновить</button></div>
+    </header>
+    <div class="workspace" id="workspace" tabindex="-1">
+      <p id="demo-notice" class="demo-notice" hidden><strong>Демо GitHub Pages.</strong> Изменения сохраняются только в этом браузере. Для проверки используйте вымышленные данные. <a href="https://github.com/MikeZay1/KursachZMD#запуск-в-docker-desktop">Версия с Docker</a></p>
+      <div id="notice" role="status" hidden></div>
+      <section id="stock" data-panel>
+        <header class="hero">
+          <div class="hero-content">
+            <h1>Обзор склада</h1>
+            <p>Остатки, движение товаров и пополнение запасов.</p>
+            <div class="actions"><button type="button" data-dialog="receipt"><span aria-hidden="true">↙</span> Приёмка</button><button type="button" class="secondary" data-dialog="item">Добавить товар</button></div>
+          </div>
+        </header>
+        <div class="metrics" aria-label="Сводка по всем складам">
+          <div class="metric"><span class="metric-icon" aria-hidden="true">▦</span><div><span class="metric-label">Позиций на складах</span><strong id="item-total">—</strong><small id="warehouse-total"></small></div></div>
+          <div class="metric"><span class="metric-icon blue" aria-hidden="true">▤</span><div><span class="metric-label">Единиц в наличии</span><strong id="unit-total">—</strong><small>На всех складах</small></div></div>
+          <button type="button" id="low-metric" class="metric attention" aria-pressed="false"><span class="metric-icon amber" aria-hidden="true">!</span><span><span class="metric-label">На пополнение</span><strong id="low-total">—</strong><small>На уровне минимума или ниже</small></span><span class="metric-arrow" aria-hidden="true">↗</span></button>
+        </div>
+        <div class="dashboard">
+          <section class="card chart-card" aria-labelledby="chart-title">
+            <div class="card-head"><div><h2 id="chart-title">Движение запасов</h2><p>По последним 100 операциям</p></div>
+              <label class="period"><span class="sr">Период графика</span><select id="chart-period" aria-label="Период графика"><option value="7">7 дней</option><option value="14">14 дней</option><option value="30">30 дней</option></select></label>
+            </div>
+            <div class="legend"><span><i class="legend-in"></i> Приёмка <strong id="chart-in">—</strong></span><span><i class="legend-out"></i> Списание <strong id="chart-out">—</strong></span></div>
+            <div class="chart" id="stock-chart" aria-label="Движения по дням"></div>
+            <p class="chart-hint" id="chart-hint" aria-live="polite">Выберите день, чтобы открыть его операции.</p>
+          </section>
+          <section class="card replenish" aria-labelledby="replenish-title">
+            <div class="card-head"><div><h2 id="replenish-title">Пора пополнить</h2><p>Позиции для пополнения</p></div><span class="attention-count" id="attention-count">—</span></div>
+            <div id="replenish-list"></div>
+            <button type="button" id="show-low" class="text-button">Показать в остатках <span aria-hidden="true">→</span></button>
+          </section>
+        </div>
+        <section class="card" id="stock-table" aria-labelledby="stock-heading">
+          <div class="card-head table-head"><div><h2 id="stock-heading" tabindex="-1">Товары</h2><p id="stock-count" aria-live="polite"></p></div>
+            <div class="filters">
+              <label class="search"><span class="sr">Поиск товара</span><input id="search" type="search" placeholder="Артикул или название"></label>
+              <label><span class="sr">Склад</span><select id="warehouse-filter" aria-label="Склад"><option value="">Все склады</option></select></label>
+              <label><span class="sr">Сортировка товаров</span><select id="stock-sort" aria-label="Сортировка товаров"><option value="default">По складу</option><option value="count">Меньше остаток</option><option value="name">По названию</option></select></label>
+              <label class="toggle"><input id="low-filter" type="checkbox"> На пополнение</label>
+              <button type="button" id="stock-reset" class="clear" hidden>Сбросить</button>
+            </div>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица товаров"><table><thead><tr><th scope="col">Товар</th><th scope="col">Склад</th><th scope="col">В наличии</th><th scope="col">Мин. остаток</th><th scope="col">Статус</th></tr></thead><tbody id="stock-rows"></tbody></table></div>
+        </section>
+      </section>
+      <section id="shipments" data-panel hidden>
+        <header class="page-head"><div><h1>Отгрузки</h1><p>От подготовки заказа до подтверждения доставки.</p></div>
+          <button type="button" data-dialog="shipment">+ Новая отгрузка</button></header>
+        <div class="status-tabs" role="group" aria-label="Статус отгрузки">
+          <button type="button" data-shipment-filter="" aria-pressed="true">Все <span>—</span></button>
+          <button type="button" data-shipment-filter="DRAFT" aria-pressed="false">Черновики <span>—</span></button>
+          <button type="button" data-shipment-filter="DISPATCHING" aria-pressed="false">Ожидают списания <span>—</span></button>
+          <button type="button" data-shipment-filter="DISPATCHED" aria-pressed="false">В пути <span>—</span></button>
+          <button type="button" data-shipment-filter="DELIVERED" aria-pressed="false">Доставлены <span>—</span></button>
+        </div>
+        <section class="card" aria-labelledby="shipment-heading">
+          <div class="card-head table-head"><div><h2 id="shipment-heading">Журнал отгрузок</h2><p id="shipment-count" aria-live="polite"></p></div>
+            <label class="search"><span class="sr">Поиск отгрузки</span><input id="shipment-search" type="search" placeholder="Получатель, адрес или артикул"></label>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица отгрузок"><table><thead><tr><th scope="col">Получатель</th><th scope="col">Товар и склад</th><th scope="col">Количество</th><th scope="col">Создана</th><th scope="col">Статус</th><th scope="col">Действие</th></tr></thead><tbody id="shipment-rows"></tbody></table></div>
+        </section>
+      </section>
+      <section id="movements" data-panel hidden>
+        <header class="page-head"><div><h1>Движения</h1><p>Последние 100 приёмок и списаний.</p></div></header>
+        <section class="card" aria-labelledby="movement-heading">
+          <div class="card-head table-head"><div><h2 id="movement-heading">Журнал движений</h2><p id="movement-count" aria-live="polite"></p></div>
+            <div class="filters">
+              <label class="search"><span class="sr">Поиск движения</span><input id="movement-search" type="search" placeholder="Артикул или склад"></label>
+              <label><span class="sr">Тип движения</span><select id="movement-kind" aria-label="Тип движения"><option value="">Все операции</option><option value="RECEIPT">Только приёмка</option><option value="ISSUE">Только списания</option></select></label>
+              <label><span class="sr">Дата движения</span><input id="movement-day" type="date"></label>
+              <button type="button" id="movement-reset" class="clear" hidden>Сбросить</button>
+            </div>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица движений"><table><thead><tr><th scope="col">Дата и время</th><th scope="col">Операция</th><th scope="col">Артикул</th><th scope="col">Склад</th><th scope="col" aria-label="Изменение, шт."><span class="change-label">Изменение</span><span class="change-compact">Δ, шт.</span></th></tr></thead><tbody id="movement-rows"></tbody></table></div>
+        </section>
+      </section>
+    </div>
+  </main>
+  <dialog id="entry" aria-labelledby="entry-title">
+    <form id="entry-form">
+      <div class="dialog-head"><h2 id="entry-title"></h2><button class="secondary icon-button" type="button" id="close" aria-label="Закрыть">×</button></div>
+      <div id="fields"></div>
+      <p class="selection-hint" id="entry-hint" hidden></p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-footer"><button class="secondary" type="button" id="cancel">Отмена</button><button id="submit" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+  <dialog id="details" aria-labelledby="detail-title">
+    <div class="dialog-head"><h2 id="detail-title"></h2><button type="button" class="secondary icon-button" id="details-close" aria-label="Закрыть подробности">×</button></div>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>
